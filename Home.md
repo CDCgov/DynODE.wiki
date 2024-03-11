@@ -1,7 +1,7 @@
 # CFA Scenarios Mechanistic Model Documentation
 ## Table of Contents
 
-1. [Anticipated Applications]()
+1. [Anticipated Applications](https://github.com/cdcent/cfa-scenarios-model/wiki/Anticipated-Applications)
 1. [High Level Summary]()
 1. Model Structure, Moving Parts, and Customizable Elements 
 1. Vaccination 
