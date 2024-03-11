@@ -53,7 +53,7 @@ A much simpler class, the `StaticValueParameters` class does not implement infer
 
 ## Runner
 
-A relatively simple class, the runner is responsible for actually running a single instance of model odes. It takes as input a dictionary of parameters from `AbstractParameters` and an initial state from the `AbstractInitializer` (Except for in the `inferer` which may also modify initial state). Along with the parameters and initial state, the runner importantly takes an ODE function which returns the rates of change at a single timestep. Example ODE functions are visible in the `/model_odes` folder. The runner will string together may calls to the ode `model` to retrieve a timeline of compartment sizes at each timestep and package them all into a `diffrax.Solution` object for analysis.
+A relatively simple class, the runner is responsible for actually running a single instance of model odes. It takes as input a dictionary of parameters from `AbstractParameters` and an initial state from the `AbstractInitializer` (Except for in the `inferer` which may also modify initial state). Along with the parameters and initial state, the runner importantly takes an ODE function which returns the rates of change at a single timestep. Example ODE functions are visible in the `/model_odes` folder. The runner will string together may calls to the ODEs to retrieve a timeline of compartment sizes at each timestep and package them all into a `diffrax.Solution` object for analysis.
 
 ## Interpreter
 the `SolutionInterpreter` class is responsible for plotting and saving the `diffrax.Solution` object returned by the `MechanisticRunner`. For how to plot solution objects, see the [Plotting](https://github.com/cdcent/cfa-scenarios-model/wiki/Plotting-Capabilities) section.
