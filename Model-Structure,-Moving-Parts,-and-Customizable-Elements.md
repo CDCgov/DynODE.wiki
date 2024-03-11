@@ -1,6 +1,6 @@
 # Model Structure 
 
-This model is a derivation of what some may call an SEIS compartmental model, where individuals begin and end as susceptible (or possibly dead). However, individuals are not considered fully susceptible to any virus unless they have no previous immunological exposure to it. Individuals with previous exposure, whether through vaccination or infection, are considered partially susceptible. As described later the model itself stores all individuals together, fully susceptible is a subset of the partially susceptible compartment. 
+This model is a derivation of what some may call a SEIS compartmental model, where individuals begin and end as susceptible (or possibly dead). However, individuals are not considered fully susceptible to any virus unless they have no previous immunological exposure to it. Individuals with previous exposure, whether through vaccination or infection, are considered partially susceptible. As described later the model itself stores all individuals together, fully susceptible is a subset of the partially susceptible compartment. 
 
 Note: for some examples, this text may refer to how individuals would move through components of the model. This is an ordinary differential equation (ODE) model, so an “individual” does not have the same definitions as in something like an agent-based model. These example individuals are just for ease of understanding and don’t imply there are individuals in the model in implementation. 
 
