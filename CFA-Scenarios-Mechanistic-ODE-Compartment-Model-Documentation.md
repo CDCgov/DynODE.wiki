@@ -1,12 +1,4 @@
-# CFA Scenarios Mechanistic ODE Compartment Model Documentation
-
-For code specific questions reach out to: 
-
-Ariel Shurygin (uva5) or Ben Kok Toh (tjk3) or Michael Batista(upi8) 
-
-For implementation questions reach out to Tom Hladish (utx5) 
-
-Table of Contents:
+# Table of Contents
 
 1. Anticipated Applications 
 1. High Level Summary 
@@ -23,3 +15,9 @@ Table of Contents:
 1. Appendix 
 
 ​
+### Contact Us
+For code specific questions reach out to: 
+
+Ariel Shurygin (uva5@cdc.gov) or Ben Kok Toh (tjk3@cdc.gov) or Michael Batista(upi8@cdc.gov) 
+
+For implementation questions reach out to Tom Hladish (utx5@cdc.gov) 
