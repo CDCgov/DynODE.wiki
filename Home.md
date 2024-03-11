@@ -1,5 +1,5 @@
-# CFA Scenarios Mechanistic ODE Compartment Model
-# Table of Contents
+# CFA Scenarios Mechanistic Model Documentation
+## Table of Contents
 
 1. Anticipated Applications 
 1. High Level Summary 
