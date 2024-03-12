@@ -1,6 +1,6 @@
 # Initializer, Params, Runner, Interpreter 
 
-Behind the hood, the mechanistic model is actually a collection of four software classes, the initializer, Parameters, Runner, and Interpreter. Each interacting with one another in structured ways to avoid interdependence as much as possible.
+Behind the hood, the mechanistic model is actually a collection of four software classes, the Initializer, Parameters, Runner, and Interpreter. Each interacting with one another in structured ways to avoid interdependence as much as possible.
 
 ## Initializer
 The role of an `AbstractInitializer` and its child classes is to set up the initial state of the model. Each compartment, in the order specified by the `COMPARTMENT_IDX` enum, must appear in a tuple when the `get_initial_state()` method is called. Returning the initial state in the correct form, as specified by the [model structure](https://github.com/cdcent/cfa-scenarios-model/wiki/Model-Structure,-Moving-Parts,-and-Customizable-Elements#model-structure) is the only requirement of the `AbstractInitializer` class, as all implementations of the initializer will be specific to the virus and data sources necessary.  
