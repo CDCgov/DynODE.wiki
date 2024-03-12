@@ -3,15 +3,15 @@
 Behind the hood, the mechanistic model is actually a collection of four software classes, the Initializer, Parameters, Runner, and Interpreter. Each interacting with one another in structured ways to avoid interdependence as much as possible.
 
 ## Initializer
-The role of an `AbstractInitializer` and its child classes is to set up the initial state of the model. Each compartment, in the order specified by the `COMPARTMENT_IDX` enum, must appear in a tuple when the `get_initial_state()` method is called. Returning the initial state in the correct form, as specified by the [model structure](https://github.com/cdcent/cfa-scenarios-model/wiki/Model-Structure,-Moving-Parts,-and-Customizable-Elements#model-structure) is the only requirement of the `AbstractInitializer` class, as all implementations of the initializer will be specific to the virus and data sources necessary.  
+The role of an `AbstractInitializer` and its child classes is to set up the initial state of the model. Each compartment, in the order specified by the `COMPARTMENT_IDX` enum, must appear in a tuple when the `get_initial_state()` method is called. Returning the initial state in the correct form, as specified by the [model structure](https://github.com/cdcent/cfa-scenarios-model/wiki/Model-Structure,-Moving-Parts,-and-Customizable-Elements#model-structure). Implementations of the `AbstractInitializer` will be specific to the virus and required data sources.
 ## Parameters classes
 
-A parameters class is defined by its ability to return a dictionary of parameter names and values. These values may be defined by the user in the configuration file, directly depend on a parameter defined by the user, or sampled from a prior distribution provided by the user. Furthermore, Mechanisms like vaccination uptake or external population introductions are python functions which return values when given time values. Regardless of the form, a parameters class must prepare each parameter within so it is useable by the Runner.  
+A parameters class is defined by its ability to return a dictionary of parameter names and values. These values can be user-defined in the configuration file, dependent on user-defined parameters, or sampled from a prior distribution provided by the user. Additionally, Mechanisms like vaccination uptake or external population introductions are python functions which return values when given time values. Regardless of their form, parameters classes ensure that each parameter is prepared for use by the Runner.
 
 ### Inferer
-A subset of the `AbstractParameters` class, the `MechanisticInferer` handles parameter passing in the special case of inference. In this case, users may define prior distributions they expect parameter values to fall inside of, and leave it to an inference method such as MCMC to infer the parameters using some observed data. 
+The `MechanisticInferer` is a subclass of the `AbstractParameters` class that handles parameter passing specifically for inference purposes. In this case, users can define prior distributions for parameter values and use an inference method like MCMC to estimate the parameters based on observed data.
 
-Most inferable parameters (you cannot infer things like age structure) are able to have their static values swapped out with a JSON object that points to a `numpyro.distributions` class. For example, here we want to sample the R0 of one strain in a 3 strain model, so our `STRAIN_R0s` parameter looks like
+For most inferable parameters (excluding things like age structure), their static values can be replaced with a JSON object that references a numpyro.distributions class. As an example, let's consider sampling the R0 (basic reproduction number) of one strain in a three-strain model. The STRAIN_R0s parameter would be defined as follows:
 
 ```
  "STRAIN_R0s": [
