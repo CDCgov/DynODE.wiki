@@ -24,9 +24,9 @@ In the current version of the model, only infection and vaccination can increase
 
 Each of the 4 compartments is stratified in 4 different ways: 
 
-Age bin: a user-defined age bin which is non-overlapping and has a minimum age of 0 years old, and a maximum age of 85+. All individuals older than 85 are functionally counted as 85 years old for calculations involving age. 
+Age bin: This is a user-defined age bin that is non-overlapping and has a minimum age of 0 years old and a maximum age of 85+. All individuals older than 85 are functionally counted as 85 years old for calculations involving age.
 
-Immune History: An integer casted binary representation of the immune history of that individual. With 3 strains, there are 2^3 = 8 possible combinations (not permutations) of immune histories. The order that populations are infected with different viruses is not tracked (that would be permutations).  
+Immune History: This represents the immune history of an individual using an integer casted binary representation. With three strains, there are 8 possible combinations (not permutations) of immune histories, calculated as 2^3. The order in which populations are infected with different viruses is not tracked.  
 
 In an example 2 strain model there would be the following immune history states. 
 
@@ -38,13 +38,13 @@ int(10) = 2: A previous infection with strain 1.
 
 int(11) = 3: a previous infection with both strain 0 and 1. 
 
-The reason immune history is stored this way is so an infecting strain “A” may be represented by a sequence of zeros, with a 1 in the A'th index. Individuals exposed to A will be moved to the immune state corresponding to a bitwise OR between their immune state and “A”s representation.   
+The reason immune history is stored this way is to represent an infecting strain "A" as a sequence of zeros, with a "1" in the A'th index. Individuals exposed to strain A will be moved to the immune state corresponding to a bitwise OR operation between their current immune state and the representation of strain A.  
 
-Vaccination History: an integer representing the number of vaccinations an individual has received. Maxing out at some value. Where further vaccinations do not increment the vaccination history strata 
+Vaccination History: an integer representing the number of vaccinations an individual has received. Maxing out at some user-defined value. Where further vaccinations do not increment the vaccination history strata 
 
-Waning Compartment: (Susceptible Compartment Only): The index of a waning compartment a particular individual is in. Used to parameterize waning curves for the combined immunity of vaccination and previous infection. The number of waning compartments and the proportion of original immunity in each compartment is specified by the user at model initialization. 
+Waning Strata (Susceptible Compartment Only): This refers to the index of a waning stratum that a particular individual is in. It is used to parameterize waning curves for the combined immunity of vaccination and previous infection. The number of waning compartments and the proportion of original immunity in each compartment are specified by the user during model initialization.
 
-Infected By Strain: (Exposed, Infectious, and Cumulative Compartments Only): The index of the strain that infected the population in that stratum. If a susceptible individual interacts with one infectious with strain 0, if that infection is successful, they will be moved to the exposed compartment, and their waning compartment index dimension will be replaced with the infected strain index dimension, with a value of 0.  
+Infected By Strain (Exposed, Infectious, and Cumulative Compartments Only): This refers to the index of the strain that infected the population in a specific stratum. If a susceptible individual interacts with an infectious individual carrying strain 0, and the infection is successful, the susceptible individual will be moved to the exposed compartment. In this process, their waning strata dimension will be replaced with the infected strain index dimension, with a value of 0. The waning stratum is replaced as the waning status of an individual is only used to calculate the likelihood of infection, and is not used after the fact.
 
  
 
@@ -52,11 +52,11 @@ Infected By Strain: (Exposed, Infectious, and Cumulative Compartments Only): The
 
 ## Compartments: SEIP*C 
 
-The basic mechanistic model makes assumptions about the 4 basic compartments in the model, these assumptions are non-trivial to unravel and adding or removing a compartment would require rewiring transmission dynamics, but also initialization procedures and many of the configuration scripts. It is strongly suggested not to attempt to add or remove a compartment, and instead rewire transmission dynamics in a way to achieve desired results. 
+The basic mechanistic model assumes four fundamental compartments in the model. Modifying these compartments by adding or removing them would require rewiring transmission dynamics, initialization procedures, and configuration scripts. It is strongly advised not to attempt adding or removing a compartment, but rather to modify the transmission dynamics to achieve desired results.
 
-In forward facing documentation of the model, you may see the P, or partially immune, compartment referenced as how we keep track of immunity in the model. When it comes to back-end implementation the P compartment does not exist, fully susceptible individuals are only a subset of individuals in the “S” compartment whose immune state is 0, indicating no prior exposure.  All individuals in the Susceptible compartment are able to be infected, but to varying degrees, based on their immune history, vaccination, and waning status.  
+In the forward-facing documentation of the model, you may come across references to the "P" (partially immune) compartment as a way of tracking immunity. However, in the back-end implementation, the "P" compartment does not exist. Fully susceptible individuals are only a subset of individuals in the "S" (susceptible) compartment whose immune state is 0, indicating no prior exposure. All individuals in the Susceptible compartment can be infected but to varying degrees based on their immune history, vaccination status, and waning status.
 
-The Exposed and Infected compartments function similarly to that of other ODE mechanistic models, and for traceability, there is also a hidden cumulative compartment called C which tracks all infections in the model. Any time an individual enters the exposed state, they are added to the C compartment. The cumulative compartment has no outflow, meaning that its population can exceed the population of the model assuming enough infections. Thus, it should be used for things like incidence and cumulative infections.  
+The Exposed and Infected compartments function similarly to those in other ODE mechanistic models. Additionally, for traceability purposes, there is a hidden cumulative compartment called "C" that tracks all infections in the model. Whenever an individual enters the exposed state, they are added to the C compartment. The cumulative compartment has no outflow, meaning its population can exceed the total population of the model assuming enough infections occur. Therefore, it should be used for metrics such as incidence and cumulative infections.
 
 ## Dimensionality: Age, Immune History, Vaccination, Waning, and Infected by 
 
