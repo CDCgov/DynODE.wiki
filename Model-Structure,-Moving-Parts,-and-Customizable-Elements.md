@@ -1,12 +1,10 @@
 # Model Structure 
 
-This model is a derivation of what some may call a SEIS compartmental model, where individuals begin and end as susceptible (or possibly dead). However, individuals are not considered fully susceptible to any virus unless they have no previous immunological exposure to it. Individuals with previous exposure, whether through vaccination or infection, are considered partially susceptible. As described later the model itself stores all individuals together, fully susceptible is a subset of the partially susceptible compartment. 
-
 Note: for some examples, this text may refer to how individuals would move through components of the model. This is an ordinary differential equation (ODE) model, so an “individual” does not have the same definitions as in something like an agent-based model. These example individuals are just for ease of understanding and don’t imply there are individuals in the model in implementation. 
 
 ## Compartments: 
 
-The basic mechanistic model is a modified SEIR model with additional stratifications and partial immunity following infection.  There are 3 different infection state compartments, and one bookkeeping compartment:  
+The mechanistic model is a modified SEIR model with additional stratifications and partial immunity following infection.  There are 3 different infection state compartments, and one bookkeeping compartment:  
 
 Susceptible: people who are not infected. This subpopulation may have varied levels of immunity, depending on infection and vaccination history.  For convenience in code, we include both fully and partially susceptible individuals in this compartment, although some models would instead place previously infected individuals in a recovered or partially immune compartment.  This distinction is purely sematic. 
 
