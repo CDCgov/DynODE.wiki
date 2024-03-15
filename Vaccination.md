@@ -10,7 +10,8 @@ How the proportions are calculated and used by the ODEs is up to the disease spe
 
 # COVID19 Mechanistic Model Vaccination Uptake
 
-todo @michael for fitting information
+Vaccination data is from the [https://data.cdc.gov/Vaccinations/COVID-19-Vaccination-Age-and-Sex-Trends-in-the-Uni/5i5k-6cmh/data_preview](CDC), where the data is daily doses by age from national vaccine partners. To use this data, a continuous and differentiable function describing these vaccination trends is needed. In R, we use cubic spline fits with a new knot every week to create the function. Then we use the aspline R function to optimize the location of the knots in order to find the optimal minimum number of knots to simplify computation complexity. 
+
 
 Vaccination splines are read in and processed at initialization of the parameters class, when the ODE's call the function within `VACCINATION_RATES` the splines are evaluated at time step `t`. 
 
