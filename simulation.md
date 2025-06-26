@@ -1,4 +1,4 @@
-# `simulation` Module
+# DynODE `simulation` Module
 
 The `simulation` module provides utilities for solving systems of ordinary differential equations (ODEs) using the [diffrax](https://docs.kidger.site/diffrax/) library. This module is designed to support compartmental models, such as those used in epidemiology, by integrating ODEs over a specified time period and saving the results at configurable intervals.
 
