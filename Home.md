@@ -11,7 +11,7 @@ This wiki aims to cover the following topics:
     1. [Simulation](https://github.com/CDCgov/DynODE/wiki/simulation)
     1. [Inference](https://github.com/CDCgov/DynODE/wiki/inference)
     1. [Utils](https://github.com/CDCgov/DynODE/wiki/utils)
-2. [The library backend of DynODE]()
+2. The library backend of DynODE
     1. [JAX](https://github.com/CDCgov/DynODE/wiki/backend-libraries#jax)
     2. [Chex](https://github.com/CDCgov/DynODE/wiki/backend-libraries#chex)
     2. [Numpyro](https://github.com/CDCgov/DynODE/wiki/backend-libraries#numpyro)
