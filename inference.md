@@ -104,7 +104,7 @@ Implements inference using Stochastic Variational Inference (SVI) with NumPyro's
 
 ## Sampling and Resolution Utilities (`dynode.infer.sample`)
 
-### `sample_distributions(obj, rng_key=None, _prefix="")`
+`sample_distributions(obj, rng_key=None, _prefix="")`
 
 Recursively traverses a data structure, sampling any `numpyro.Distribution` objects found.  
 - Handles nested dicts, lists, and Pydantic models.
@@ -115,7 +115,7 @@ A copy of `obj` with all distributions replaced by samples.
 
 ---
 
-### `resolve_deterministic(obj, root_params, _prefix="")`
+`resolve_deterministic(obj, root_params, _prefix="")`
 
 Recursively resolves any `DeterministicParameter` objects in a data structure, replacing them with their computed values based on `root_params`.
 
@@ -124,10 +124,10 @@ A copy of `obj` with all deterministic parameters resolved.
 
 ---
 
-### `sample_then_resolve(parameters, rng_key=None)`
+`sample_then_resolve(parameters, rng_key=None)`
 
 Convenience function that:
-1. Deep-copies `parameters`
+1. Deep-copies `parameters` so that parallel chains of inference do not interfere with each other.
 2. Samples all distributions
 3. Resolves all deterministic parameters
 
@@ -138,7 +138,7 @@ A fully concrete, JAX-compatible copy of `parameters`.
 
 ## Checkpointing Utilities (`dynode.infer.checkpointing`)
 
-### `checkpoint_compartment_sizes(config, solution, save_final_timesteps=True, compartment_save_dates=[])`
+`checkpoint_compartment_sizes(config, solution, save_final_timesteps=True, compartment_save_dates=[])`
 
 Records compartment sizes at specified simulation dates for debugging and analysis.
 
