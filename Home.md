@@ -8,13 +8,14 @@ This wiki aims to cover the following topics:
 
 1. The 4 major DynODE modules
     1. [Configuration](https://github.com/CDCgov/DynODE/wiki/configuration)
-    1. [Simulation]()
-    1. [Inference]()
-    1. [Utils]()
+    1. [Simulation](https://github.com/CDCgov/DynODE/wiki/simulation)
+    1. [Inference](https://github.com/CDCgov/DynODE/wiki/inference)
+    1. [Utils](https://github.com/CDCgov/DynODE/wiki/utils)
 2. [The library backend of DynODE]()
-    1. [Jax]()
-    2. [Numpyro]()
-    3. [Diffrax]()
+    1. [JAX](https://github.com/CDCgov/DynODE/wiki/backend-libraries#jax)
+    2. [Chex](https://github.com/CDCgov/DynODE/wiki/backend-libraries#chex)
+    2. [Numpyro](https://github.com/CDCgov/DynODE/wiki/backend-libraries#numpyro)
+    3. [Diffrax](https://github.com/CDCgov/DynODE/wiki/backend-libraries#diffrax)
 
 Anticpated Applications of models build with DynODE include:
 - Peak hospitalization incidence and timing
