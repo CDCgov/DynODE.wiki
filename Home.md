@@ -16,6 +16,13 @@ This wiki aims to cover the following topics:
     2. [Numpyro]()
     3. [Diffrax]()
 
+Anticpated Applications of models build with DynODE include:
+- Peak hospitalization incidence and timing
+- Impact of a new variant be (particularly for COVID)
+- Impact of H1N1/H3N2/B dominance and/or an antigenic shift
+- Regional differences in burden
+- Impact of vaccination timing/reformulation/increased uptake
+
 After reading this wiki, I encourage you to check out the `examples/` directory, which contains a set of example models of increasing complexity. Slowly building from a simple SIR model, adding seasonality modules, adding more compartments, and even inference capabilities.
 
 After understanding the examples, I encourage you to write your own and put a PR up! We can always use more examples and its a good learning exercise to write your own model using the DynODE framework.

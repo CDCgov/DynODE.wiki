@@ -1,4 +1,4 @@
-# DynODE Inference API
+# DynODE Inference Module
 
 This document describes the core inference classes and helper utilities used in the DynODE framework for probabilistic compartmental modeling. These APIs are designed to facilitate model fitting, parameter sampling, and checkpointing of simulation states.
 
@@ -93,6 +93,13 @@ Implements inference using Stochastic Variational Inference (SVI) with NumPyro's
 - `get_samples(exclude_deterministic=True)`: Returns posterior samples from the variational guide. No chains are used in SVI, so `group_by_chain` is not applicable.
 - `to_arviz()`: Returns an `arviz.InferenceData` object with prior, posterior predictive, and log-likelihood.
 
+
+---
+
+## Inference Gotchas and Tips
+- For information on exactly what to put inside of `numpyro_model`, please refer to the library backend documentation, section on [NumPyro](./library_backend.md#numpyro). As numpyro [sites](https://num.pyro.ai/en/stable/primitives.html#module-numpyro.primitives) are the primary mechanism for the solver/optimizer of each inference process to update and sample parameters.
+- in the event that your sampler/optimzer 
+
 ---
 
 ## Sampling and Resolution Utilities (`dynode.infer.sample`)
@@ -146,10 +153,6 @@ Records compartment sizes at specified simulation dates for debugging and analys
 
 ---
 
-
-## Inference Gotchas and Tips
-- For information on exactly what to put inside of `numpyro_model`, please refer to the library backend documentation, section on [NumPyro](./library_backend.md#numpyro). As numpyro [sites](https://num.pyro.ai/en/stable/primitives.html#module-numpyro.primitives) are the primary mechanism for the solver/optimizer of each inference process to update and sample parameters.
-- in the event that your sampler/optimzer 
 
 ## See Also
 - [ArviZ documentation](https://arviz-devs.github.io/arviz/)

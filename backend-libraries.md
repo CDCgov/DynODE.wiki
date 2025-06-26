@@ -1,6 +1,13 @@
-# The library backend of DynODE
+# The Library Backend of DynODE
 
-## Jax
+DynODE relies on several key libraries to provide its core functionality.
+
+- [JAX](#jax)
+- [Chex](#chex)
+- [Numpyro](#numpyro)
+- [Diffrax](#diffrax)
+
+## JAX
 
 from the [JAX documentation](https://jax.readthedocs.io/en/latest/)
 

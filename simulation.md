@@ -1,4 +1,4 @@
-# DynODE simulation Module
+# DynODE Simulation Module
 
 The `simulation` module provides utilities for solving systems of ordinary differential equations (ODEs) using the [diffrax](https://docs.kidger.site/diffrax/) library. For more information on diffrax in DynODE check out the it's section in the [back-end libraries section](https://github.com/CDCgov/DynODE/wiki/library_backend#diffrax)
 
