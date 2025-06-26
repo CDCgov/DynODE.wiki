@@ -210,7 +210,7 @@ The `Params` class is a container for all model parameters, grouping together `S
 ---
 
 
-## Example Structure
+## Example
 
 lets define a simple SIR model with a single strain and a simple initializer. This example is repeated in the `examples/sir.py` file, but is included here for completeness.
 
