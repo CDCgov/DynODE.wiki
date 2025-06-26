@@ -26,14 +26,26 @@ If you are new to JAX, and want to literally read a book on it, I recommend [Dee
 ---
 
 ## Chex
-From the [Chex documentation](https://chex.readthedocs.io/en/latest/)
+From the [Chex documentation](https://chex.readthedocs.io/en/latest/) and [github](https://github.com/google-deepmind/chex)
 
-_Chex is a library of utilities for helping to write reliable JAX code. This includes utils to help: Instrument your code (e.g. assertions), Debug (e.g. transforming pmaps in vmaps within a context manager), and Test JAX code across many variants (e.g. jitted vs non-jitted)._
+_Dataclasses are a popular construct introduced by Python 3.7 to allow to easily specify typed data structures with minimal boilerplate code. They are not, however, compatible with JAX and [dm-tree](https://github.com/deepmind/tree) out of the box._
 
-Think of Chex as a very simple library that provides a `dataclass` wrapper for Jax.
+_In Chex we provide a JAX-friendly dataclass implementation reusing python [dataclasses](https://docs.python.org/3/library/dataclasses.html#module-dataclasses)._
+
+_Chex implementation of dataclass registers dataclasses as internal [PyTree nodes](https://jax.readthedocs.io/en/latest/pytrees.html) to ensure compatibility with JAX data structures._
 
 ### Chex in DynODE
-In DynODE, Chex is used as an intermediate layer between the user-supplied configuration and the JAX accelerated ODEs. A user defines a list of `Strain` objects, each with their own R0 and Infectious Period, however the ODEs require a vectorized form of these parameters, with a single array containing the R0 for each strain. The object holding all the vectorized parameters must also be a PyTree, as per the rules of our ODE solver Diffrax. Chex acts as a wrapper around the python `dataclass` and also serves as a `PyTree` for diffrax, how convenient!
+
+In DynODE, Chex is used as an intermediate layer between the user-supplied configuration and the JAX accelerated ODEs. 
+
+For example, a user defines a list of `Strain` objects, each with their own R0 and Infectious Period, however efficient ODEs require a vectorized form of these parameters so that linear algebra may accelerate the computation. The object holding all the vectorized parameters must also be a [Pytree](https://docs.jax.dev/en/latest/pytrees.html#what-is-a-pytree), to be accepted by our [simulate](https://github.com/CDCgov/DynODE/wiki/simulation#parameters) method. 
+
+Chex acts as a wrapper around the python `dataclass` and also serves as a `PyTree` for diffrax, how convenient!
+
+### Chex Gotchas and Tips
+- Unlike regular Python `dataclass` objects, chex dataclasses cannot accept objects it was not defined for, meaning if you want to pass a new vector to your ODEs, youll need to add it to your Chex parameter definition.
+- By default Chex will require that whatever you pass into it is a JAX object, however just like JAX allows for static arguments to compiled functions, our fork of Chex also allows for the marking of certain ODE parameters as static. Hopefully this pull request will be merged into Chex proper eventually, but the library is quite slow to turn over so it is unlikely any time soon.
+
 ---
 
 ## Numpyro
