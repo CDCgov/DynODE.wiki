@@ -2,20 +2,6 @@
 
 The `dynode.utils` submodule provides a collection of utility functions and classes that support the core functionality of the DynODE framework. These utilities are used throughout the `config`, `infer`, `simulation`, and `typing` submodules to facilitate tasks such as logging, data manipulation, datetime conversions, and visualization.
 
-## Overview
-
-The `utils` submodule is organized into several files, each targeting a specific set of helper functions:
-
-- **`custom_log_formatter.py`**: Defines custom formatting for log messages.
-- **`datetime_utils.py`**: Provides functions for converting between simulation days, dates, and epidemiological weeks.
-- **`log.py`**: Contains the main logging setup and configuration functions.
-- **`log_decorator.py`**: Implements a decorator for logging function calls and execution times.
-- **`splines.py`**: Contains utilities for working with cubic splines, used in parameter interpolation.
-- **`utils.py`**: General-purpose helper functions for data manipulation and parameter handling.
-- **`vis_utils.py`**: Outdated but still available visualization utilities for plotting model outputs.
-
-These utilities are imported and used by other submodules, such as `config` (for parameter and date handling), `infer` (for logging and checkpointing), and `simulation` (for plotting and analysis).
-
 ## Key Functionalities
 
 ### Datetime Utilities

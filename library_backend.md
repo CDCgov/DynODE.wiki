@@ -6,17 +6,17 @@ from the [JAX documentation](https://jax.readthedocs.io/en/latest/)
 
 "_JAX is a Python library for accelerator-oriented array computation and program transformation, designed for high-performance numerical computing and large-scale machine learning._"
 
-### Jax in DynODE
+### JAX in DynODE
 JAX is the primary backend for DynODE, providing automatic differentiation and Just-in-Time (JIT) compilation capabilities. It allows for efficient computation on both CPU and GPU, making it suitable for large-scale simulations and inference tasks. The decision to use Numpyro and Diffrax is motivated by their interfacing with Jax. Thus this is the hardest dependency to remove from DynODE, as it is the primary backend for all computations.
 
 One of the hardest concepts to grasp when working with JAX is the Just-In-Time (JIT) compilation. In short, at a certain point in execution, usually right before the inference loop begins, we will compile the `numpyro_model`, this can lead to a whole host of confusion that is not isolated to DynODE. Take a look at some FAQ's on the [JAX FAQ](https://jax.readthedocs.io/en/latest/faq.html) for some common gotchas on JIT compilation.
 
 In short whenever you are working with values handed into your `numpyro_model` function, you can not concretize them. Things like basic if statements `if x > 0` or certain operations like `x.reshape(new_shape)` will not work. Now this does not mean that arithmetic operations like `x + 1` or `x * 2` will not work, because these operations are simply added to the computation graph and will be executed when the JIT compiled function is run.
 
-### Jax Gotchas and Tips
+### JAX Gotchas and Tips
 - [DynODE functions must be pure](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html#pure-functions)
-- Jax Arrays look like numpy arrays, but are immutable, and thus [require a different schema for modification](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html#in-place-updates)
-- Jax HATES booleans, if you find yourself requiring one, look at [jnp.where](https://docs.jax.dev/en/latest/_autosummary/jax.numpy.where.html) but be careful with NANs and how these calls can impact the Numpyro solver/optimizer.
+- JAX Arrays look like numpy arrays, but are immutable, and thus [require a different schema for modification](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html#in-place-updates)
+- JAX HATES booleans, if you find yourself requiring one, look at [jnp.where](https://docs.jax.dev/en/latest/_autosummary/jax.numpy.where.html) but be careful with NANs and how these calls can impact the Numpyro solver/optimizer.
 - [Out of bounds indexing is allowed and weird](https://docs.jax.dev/en/latest/notebooks/Common_Gotchas_in_JAX.html#out-of-bounds-indexing)
 - JAX arrays may be non-concrete, but their `shape` is always available. Meaning that you can still get `x.shape` if you need it.
 
