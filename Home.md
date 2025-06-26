@@ -6,7 +6,7 @@ For disease specific implementations of this framework, please refer to [DynODE-
 
 This wiki aims to cover the following topics:
 
-1. [The 5 major modules]()
+1. The 4 major DynODE modules
     1. [Configuration](https://github.com/CDCgov/DynODE/wiki/configuration)
     1. [Simulation]()
     1. [Inference]()
