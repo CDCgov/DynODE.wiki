@@ -41,9 +41,6 @@ classDiagram
     InferenceProcess --> MCMCProcess : subclass
     InferenceProcess --> SVIProcess : subclass
 
-    %% Click events (example, replace with real docs if available)
-    link MCMCProcess "https://num.pyro.ai/en/stable/mcmc.html" "NumPyro MCMC Docs"
-    link SVIProcess "https://num.pyro.ai/en/stable/svi.html" "NumPyro SVI Docs"
 ```
 
 ---
@@ -64,7 +61,7 @@ Defines the interface for fitting a `numpyro_model` to data, retrieving posterio
 
 ### `MCMCProcess(InferenceProcess)`
 
-Implements inference using Markov Chain Monte Carlo (MCMC) with the NUTS sampler from NumPyro.
+Implements inference using Markov Chain Monte Carlo ([MCMC](https://num.pyro.ai/en/stable/mcmc.html)) with the [NUTS](https://num.pyro.ai/en/latest/mcmc.html#numpyro.infer.hmc.NUTS) sampler from NumPyro.
 
 **Parameters:**
 - `num_samples`, `num_warmup`, `num_chains`: Control MCMC sampling.
@@ -80,7 +77,7 @@ Implements inference using Markov Chain Monte Carlo (MCMC) with the NUTS sampler
 
 ### `SVIProcess(InferenceProcess)`
 
-Implements inference using Stochastic Variational Inference (SVI) with NumPyro's autoguides.
+Implements inference using Stochastic Variational Inference ([SVI](https://num.pyro.ai/en/stable/svi.html)) with NumPyro's autoguides.
 
 **Parameters:**
 - `num_iterations`, `num_samples`: Control SVI fitting and posterior sampling respectively.
